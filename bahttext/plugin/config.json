@@ -1,0 +1,25 @@
+{
+  "name": "BAHTTEXT Thai",
+  "nameLocale": { "th": "BAHTTEXT อ่านตัวเลขเป็นคำไทย" },
+  "guid": "asc.{7B41C5D2-3E8A-4F6B-9C17-BA8777E87001}",
+  "version": "1.1.0",
+  "minVersion": "8.2.0",
+  "variations": [
+    {
+      "description": "Adds BAHTTEXT, THAINUMTEXT, THAIDATE and THAIDIGIT functions to the spreadsheet editor.",
+      "descriptionLocale": { "th": "เพิ่มฟังก์ชัน BAHTTEXT, THAINUMTEXT, THAIDATE และ THAIDIGIT ในตารางคำนวณ" },
+      "url": "index.html",
+      "icons": ["resources/icon.png", "resources/icon@2x.png"],
+      "isViewer": false,
+      "EditorsSupport": ["cell"],
+      "type": "system",
+      "isSystem": true,
+      "isVisual": false,
+      "isModal": false,
+      "isInsideMode": false,
+      "initDataType": "none",
+      "initData": "",
+      "buttons": []
+    }
+  ]
+}

@@ -41,6 +41,11 @@ copy /y "%~dp0desktop\th.qm" "%APP%\langs\th.qm" >nul
 if errorlevel 1 (echo Failed to copy th.qm. & pause & exit /b 1)
 echo Patching Home page...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0desktop\patch-home.ps1" -App "%APP%" -Mode install
+echo Installing BAHTTEXT...
+xcopy "%~dp0bahttext\plugin\*" "%APP%\editors\sdkjs-plugins\{7B41C5D2-3E8A-4F6B-9C17-BA8777E87001}\" /s /y /i >nul
+if errorlevel 1 (echo Failed to copy the BAHTTEXT plugin. & pause & exit /b 1)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0bahttext\patch-bahttext.ps1" -App "%APP%" -Mode install
+if errorlevel 1 (echo BAHTTEXT was not fully installed: PDF files may show #NAME?. & pause)
 rem default for other users on this PC who never changed the language
 reg add "HKLM\Software\ONLYOFFICE\DesktopEditors" /v locale /t REG_SZ /d th /f >nul 2>&1
 echo ok> "%TEMP%\thaioffice_ok.txt"

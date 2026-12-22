@@ -34,6 +34,21 @@
 - เมื่ออัปเดต ONLYOFFICE ไฟล์ภาษาไทยจะถูกเขียนทับ ให้รัน `install-thai.bat` ใหม่
 - ปุ่ม OK และชื่อเฉพาะบางคำ (PDF, SmartArt, Pivot) คงไว้เป็นภาษาอังกฤษ
 
+## ฟังก์ชันไทยในสเปรดชีต (ใหม่ใน 1.1.0)
+
+| สูตร | ผลลัพธ์ | ใน Excel |
+|---|---|---|
+| `=BAHTTEXT(1234.5)` | หนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบสตางค์ | มี |
+| `=THAINUMTEXT(3.14)` | สามจุดหนึ่งสี่ | ไม่มี |
+| `=THAIDATE(A1)` | 22 ธันวาคม 2569 | ไม่มี |
+| `=THAIDATE(A1,"วันddddที่ d mmm bb")` | วันอังคารที่ 22 ธ.ค. 69 | ไม่มี |
+| `=THAIDIGIT(TEXT(A1,"#,##0.00"))` | ๑,๒๓๔.๕๐ | มีชื่อนี้ แต่ไม่ได้ทดสอบเทียบ |
+
+- รูปแบบของ `THAIDATE`: `d` วัน, `m` เดือน, `b` ปี พ.ศ., `y` ปี ค.ศ.
+- `BAHTTEXT` อ่านจากค่าจริงในเซลล์ ปัดเป็น 2 ตำแหน่ง ไม่ได้อ่านจากเลขที่จัดรูปแบบให้เห็น
+- ไฟล์ที่มี `THAINUMTEXT` หรือ `THAIDATE` จะขึ้น `#NAME?` เมื่อ Excel คำนวณใหม่
+- ทดสอบกับ ONLYOFFICE 10.0 บน Windows แล้ว
+
 ## ตัวติดตั้งทำอะไรบ้าง
 
 | ไฟล์ในแพตช์ | ไปไว้ที่ (ในโฟลเดอร์ติดตั้ง ONLYOFFICE) | ใช้กับ |
@@ -41,6 +56,8 @@
 | `th/<editor>/<part>/locale/th.json` (14 ไฟล์) | `editors\web-apps\apps\<editor>\<part>\locale\th.json` | หน้าแก้ไขเอกสารทุกชนิด |
 | `desktop/th.qm` | `langs\th.qm` | เมนูและกล่องโต้ตอบของตัวโปรแกรม |
 | `desktop/home-th.json` | แทรกเข้า `index.html` โดย `desktop/patch-home.ps1` (สำรองเดิมเป็น `index.html.thbak`) | หน้า Home / Settings |
+| `bahttext/plugin/` | `editors\sdkjs-plugins\{7B41C5D2-3E8A-4F6B-9C17-BA8777E87001}\` | ฟังก์ชันไทยในสเปรดชีต |
+| `bahttext/native.js` | ต่อท้าย `editors\sdkjs\cell\sdk-all.js` และปิดชื่อ `BAHTTEXT` เปล่าของเดิม โดย `bahttext/patch-bahttext.ps1` (ตัวถอนคืนค่าเดิมให้) | บันทึกไฟล์และส่งออก PDF |
 
 และตั้งค่า registry `HKCU\Software\ONLYOFFICE\DesktopEditors\locale = th` ให้บัญชีที่ล็อกอินอยู่
 (และ `HKLM\...\locale = th` เป็นค่าเริ่มต้นของบัญชีอื่นในเครื่อง)
@@ -51,6 +68,7 @@
 - `tools/translations/out/t*.json` คำแปลตามลำดับ id ของ `strings.json`
 - `tools/scripts/check.py` ตรวจว่าตัวแปร (`%1`, `<br>`, `{0}` ฯลฯ) ครบ, `tools/scripts/merge.py` สร้าง `th/` ใหม่
 - `desktop/th.ts` ไฟล์ต้นฉบับของ `th.qm` (สร้างด้วย `lrelease th.ts`) จาก `win-linux/langs/en.ts` ของ [ONLYOFFICE/desktop-apps](https://github.com/ONLYOFFICE/desktop-apps)
+- `bahttext/plugin/scripts/code.js` โค้ดของฟังก์ชันไทย แก้แล้วให้รัน `tools/scripts/build_bahttext.py` เพื่อสร้าง `bahttext/native.js` ใหม่
 
 พบคำแปลที่ควรปรับ แจ้งได้ที่ Issues หรือส่ง Pull request
 
@@ -64,6 +82,7 @@ GNU Affero General Public License v3.0 (ดู [LICENSE](LICENSE)) เช่น�
 
 Community Thai translation for **ONLYOFFICE Desktop Editors on Windows**: all editors (document, spreadsheet,
 presentation, PDF, Visio), the app shell menus, and the Home page. Tested with **ONLYOFFICE 10.0 (10.0.0.169, x64)**.
+Since 1.1.0 it also adds the spreadsheet functions `BAHTTEXT`, `THAINUMTEXT`, `THAIDATE` and `THAIDIGIT`.
 
 **This is a community project, not affiliated with or endorsed by Ascensio System SIA / ONLYOFFICE.**
 
